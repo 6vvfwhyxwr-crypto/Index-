@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyper Shine Detailing | Profesjonalny detailing samochodowy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0d0d0d;
+    color:#fff;
+}
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#000;
+    padding:15px;
+    text-align:center;
+    z-index:1000;
+}
+nav a{
+    color:#fff;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+header{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url("https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+header h1{color:#ffd700;font-size:3.2em;}
+header p{font-size:1.3em;}
+.btn{
+    display:inline-block;
+    background:#ffd700;
+    color:#000;
+    padding:15px 30px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:15px;
+}
+section{
+    padding:90px 20px;
+    max-width:1200px;
+    margin:auto;
+}
+h2{text-align:center;color:#ffd700;margin-bottom:40px;}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.card{
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+}
+.price{color:#ffd700;font-size:1.4em;}
+form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+input,select,textarea{
+    padding:12px;
+    border-radius:6px;
+    border:none;
+}
+button{
+    padding:15px;
+    background:#ffd700;
+    border:none;
+    font-weight:bold;
+    border-radius:6px;
+    cursor:pointer;
+}
+footer{
+    background:#000;
+    padding:30px;
+    text-align:center;
+}
+.floating{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.floating a{
+    font-size:22px;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+    text-align:center;
+}
+.call{background:#ffd700;color:#000;}
+.whatsapp{background:#25D366;color:#fff;}
+
+/* PRZED / PO */
+.before-after{
+    position:relative;
+    max-width:700px;
+    margin:40px auto;
+    overflow:hidden;
+    border-radius:12px;
+}
+.before-after img{
+    width:100%;
+    display:block;
+}
+.before-after .before{
+    position:absolute;
+    top:0;
+    left:0;
+    height:100%;
+    object-fit:cover;
+    width:50%;
+}
+.before-after input{
+    position:absolute;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    width:80%;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#uslugi">Usługi</a>
+<a href="#konfigurator">Konfigurator</a>
+<a href="#galeria">Przed / Po</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+
+<header>
+<div>
+<h1>Hyper Shine Detailing</h1>
+<p>Detailing • Folie PPF • Powłoki • Renowacje</p>
+<a href="#konfigurator" class="btn">Skonfiguruj usługę</a>
+</div>
+</header>
+
+<section id="uslugi">
+<h2>Nasze usługi</h2>
+<div class="grid">
+<div class="card">Detailing wnętrza</div>
+<div class="card">Detailing zewnętrzny</div>
+<div class="card">Korekta lakieru</div>
+<div class="card">Powłoki ceramiczne / grafenowe</div>
+<div class="card">Folia ochronna PPF</div>
+<div class="card">Renowacja tapicerki</div>
+</div>
+</section>
+
+<section id="konfigurator">
+<h2>Konfigurator usług</h2>
+
+<form id="configForm">
+<select id="service" required>
+<option value="">Wybierz usługę</option>
+<option value="299">Detailing wnętrza (299 zł)</option>
+<option value="399">Detailing zewnętrzny (399 zł)</option>
+<option value="799">Korekta lakieru (799 zł)</option>
+<option value="1499">Powłoka ceramiczna (1499 zł)</option>
+<option value="1999">Folia ochronna PPF (1999 zł)</option>
+</select>
+
+<select id="carSize" required>
+<option value="">Wielkość auta</option>
+<option value="0">Małe / kompakt</option>
+<option value="200">SUV (+200 zł)</option>
+<option value="400">VAN / duże (+400 zł)</option>
+</select>
+
+<label><input type="checkbox" value="150"> Ozonowanie wnętrza (+150 zł)</label>
+<label><input type="checkbox" value="200"> Impregnacja tapicerki (+200 zł)</label>
+<label><input type="checkbox" value="300"> Zabezpieczenie felg (+300 zł)</label>
+<label><input type="checkbox" value="250"> Detailing komory silnika (+250 zł)</label>
+
+<h3>Szacunkowa cena:</h3>
+<p class="price"><span id="total">0</span> zł</p>
+
+<button type="submit">Wyślij zapytanie</button>
+</form>
+</section>
+
+<section id="galeria">
+<h2>Realizacje • Przed / Po</h2>
+
+<!-- 8 realizacji -->
+<div class="before-after">
+<img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/170810/pexels-photo-170810.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/210018/pexels-photo-210018.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/170812/pexels-photo-170812.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/170809/pexels-photo-170809.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/210020/pexels-photo-210020.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/210017/pexels-photo-210017.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/687030/pexels-photo-687030.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/687029/pexels-photo-687029.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/687032/pexels-photo-687032.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/687031/pexels-photo-687031.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/210021/pexels-photo-210021.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/210016/pexels-photo-210016.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="before-after">
+<img src="https://images.pexels.com/photos/210022/pexels-photo-210022.jpeg?auto=compress" class="after">
+<img src="https://images.pexels.com/photos/210015/pexels-photo-210015.jpeg?auto=compress" class="before">
+<input type="range" min="0" max="100" value="50">
+</div>
+</section>
+
+<section id="kontakt">
+<h2>Kontakt</h2>
+
+<form action="mailto:kontakt@hypershinedetailing.pl" method="post" enctype="text/plain">
+<input type="text" placeholder="Imię" required>
+<input type="tel" placeholder="Telefon" required>
+<textarea placeholder="Wiadomość"></textarea>
+<button type="submit">Wyślij</button>
+</form>
+
+<p style="text-align:center;margin-top:25px;">
+📞 <strong>531 334 064</strong><br>
+📧 kontakt@hypershinedetailing.pl<br>
+📍 Warszawa
+</p>
+</section>
+
+<footer>
+© 2026 Hyper Shine Detailing
+</footer>
+
+<div class="floating">
+<a href="tel:531334064" class="call">📞</a>
+<a href="https://wa.me/48531334064" class="whatsapp">💬</a>
+</div>
+
+<script>
+/* kalkulator */
+const service=document.getElementById("service");
+const carSize=document.getElementById("carSize");
+const boxes=document.querySelectorAll("#configForm input[type=checkbox]");
+const total=document.getElementById("total");
+function calc(){
+ let sum=(+service.value||0)+(+carSize.value||0);
+ boxes.forEach(b=>{if(b.checked)sum+=+b.value;});
+ total.innerText=sum;
+}
+service.onchange=calc; carSize.onchange=calc;
+boxes.forEach(b=>b.onchange=calc);
+
+/* before after */
+document.querySelectorAll('.before-after').forEach(box=>{
+ const r=box.querySelector('input');
+ const b=box.querySelector('.before');
+ r.addEventListener('input',()=>b.style.width=r.value+'%');
+});
+</script>
+
+</body>
+</html>
